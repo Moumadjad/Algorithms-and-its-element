@@ -1,0 +1,37 @@
+Algorithm Sentence_Analysis
+
+Variables
+    length ← 0
+    words ← 0
+    vowels ← 0
+    char
+
+Begin
+
+    Read char
+
+    While char ≠ '.' do
+
+        length ← length + 1
+
+        If char = ' ' then
+            words ← words + 1
+        EndIf
+
+        If char = 'a' OR char = 'e' OR char = 'i' OR char = 'o' OR char = 'u'
+           OR char = 'A' OR char = 'E' OR char = 'I' OR char = 'O' OR char = 'U' then
+            vowels ← vowels + 1
+        EndIf
+
+        Read char
+
+    EndWhile
+
+    length ← length + 1
+    words ← words + 1
+
+    Print "Length =", length
+    Print "Words =", words
+    Print "Vowels =", vowels
+
+End
