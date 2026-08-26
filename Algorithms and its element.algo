@@ -1,9 +1,16 @@
 Algorithm Sentence_Analysis
 
+// A couple of things this algorithm assumes about the input:
+// - words are separated by a single space (no double spaces, tabs...)
+// - the sentence always ends with a '.', that's how we know to stop reading
+// - a word is counted as soon as we hit its first letter, not at the space
+//   before it, so we don't need to sneak in an extra +1 for the last word
+
 Variables
     length ← 0
     words ← 0
     vowels ← 0
+    inWord ← False
     char
 
 Begin
@@ -15,7 +22,12 @@ Begin
         length ← length + 1
 
         If char = ' ' then
-            words ← words + 1
+            inWord ← False              // we just left a word
+        Else
+            If inWord = False then
+                words ← words + 1       // new word starting right here
+                inWord ← True
+            EndIf
         EndIf
 
         If char = 'a' OR char = 'e' OR char = 'i' OR char = 'o' OR char = 'u'
@@ -27,8 +39,7 @@ Begin
 
     EndWhile
 
-    length ← length + 1
-    words ← words + 1
+    length ← length + 1  // the '.' is a character too, so it counts
 
     Print "Length =", length
     Print "Words =", words
